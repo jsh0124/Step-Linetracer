@@ -1,0 +1,30 @@
+---- iqHandle Matches (31 in 9 files) ----
+Fastrun.asm (main):	.dwattr DW$56, DW_AT_name("iqHandle"), DW_AT_symbol_name("_iqHandle")
+Main.asm (main):	.dwattr DW$201, DW_AT_name("iqHandle"), DW_AT_symbol_name("_iqHandle")
+Motor.asm (main):;*** 42	-----------------------    (*pM).iqHandle = 131072L;
+Motor.asm (main):;*** 102	-----------------------    (*pM).u32_Period = __IQmpy(__IQxmpy(80000L, v$4, 24), (*pM).iqHandle, 17)>>17;
+Motor.asm (main):;*** 83	-----------------------    (*pM).u32_Period = __IQmpy(__IQxmpy(80000L, v$4, 24), (*pM).iqHandle, 17)>>17;
+Motor.asm (main):	.dwattr DW$117, DW_AT_name("iqHandle"), DW_AT_symbol_name("_iqHandle")
+Motor.c (main):	pM->iqHandle = _IQ17(1.0);
+Motor.c (main):		pM->u32_Period = (Uint32)( _IQmpy( _IQ17mpyIQX( _IQ1(40000.0), 1, pM->iq24TimeValue, 24), pM->iqHandle ) >> 17);		//pM->iqHandle
+Motor.c (main):		pM->u32_Period = (Uint32)( _IQmpy( _IQmpyIQX( _IQ1(40000.0), 1, pM->iq24TimeValue, 24), pM->iqHandle ) >> 17);
+Search.asm (main):	.dwattr DW$139, DW_AT_name("iqHandle"), DW_AT_symbol_name("_iqHandle")
+Search.c (main):	{	//TxPrintf("%f %f\n",_IQtoF(RMotor.iqHandle),_IQtoF(LMotor.iqHandle));
+Sensor.asm (main):;*** 746	-----------------------    RMotor.iqHandle = 131072L;
+Sensor.asm (main):;*** 747	-----------------------    LMotor.iqHandle = 131072L;
+Sensor.asm (main):;*** 736	-----------------------    LMotor.iqHandle = C$4 = 131072L-__IQmpy(C$3, g_q17_handle_dec, 17);
+Sensor.asm (main):;*** 739	-----------------------    RMotor.iqHandle = (C$4 <= 0L) ? 0L : __IQmpy(C$3, g_q17_handle_acc, 17)+131072L;
+Sensor.asm (main):;*** 729	-----------------------    RMotor.iqHandle = C$2 = __IQmpy(C$1, g_q17_handle_dec, 17)+131072L;
+Sensor.asm (main):;*** 731	-----------------------    LMotor.iqHandle = (C$2 <= 0L) ? 0L : 131072L-__IQmpy(C$1, g_q17_handle_acc, 17);
+Sensor.asm (main):	.dwattr DW$231, DW_AT_name("iqHandle"), DW_AT_symbol_name("_iqHandle")
+Sensor.c (main):		LMotor.iqHandle = _IQ( 1.0 ) - _IQmpy( g_pos.iq10temp_position<<7, g_q17_handle_acc);	
+Sensor.c (main):		RMotor.iqHandle = _IQ( 1.0 ) + _IQmpy( g_pos.iq10temp_position<<7, g_q17_handle_dec);	
+Sensor.c (main):		if( RMotor.iqHandle <= _IQ( 0.0 ))
+Sensor.c (main):			LMotor.iqHandle = _IQ( 0.0 );
+Sensor.c (main):		LMotor.iqHandle = _IQ( 1.0 ) - _IQmpy( g_pos.iq10temp_position<<7, g_q17_handle_dec);   
+Sensor.c (main):		RMotor.iqHandle = _IQ( 1.0 ) + _IQmpy( g_pos.iq10temp_position<<7, g_q17_handle_acc);   
+Sensor.c (main):		if( LMotor.iqHandle <= _IQ( 0.0 ) )
+Sensor.c (main):			RMotor.iqHandle = _IQ( 0.0 );
+Sensor.c (main):		RMotor.iqHandle = _IQ( 1.0 );
+Sensor.c (main):			LMotor.iqHandle = _IQ( 1.0 );
+Variable.h (main):	_iq17	iqHandle;

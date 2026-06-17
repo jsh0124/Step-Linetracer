@@ -1,0 +1,10 @@
+# Compressed local archives
+*.zip
+
+# Windows and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local git tooling
+.git/
